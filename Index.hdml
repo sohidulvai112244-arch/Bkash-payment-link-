@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bKash Payment Gateway</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .payment-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 350px; text-align: center; border-top: 5px solid #D12053; }
+        .bkash-logo { width: 120px; margin-bottom: 15px; }
+        .instruction { font-size: 14px; color: #555; margin-bottom: 20px; }
+        .number-box { background: #fff0f5; padding: 10px; border: 1px dashed #D12053; border-radius: 5px; font-weight: bold; font-size: 18px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .copy-btn { background: #D12053; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        input { width: 93%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .pay-btn { background: #D12053; color: white; width: 100%; padding: 12px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .pay-btn:hover { background: #b11b46; }
+        #msg { margin-top: 15px; font-size: 13px; font-weight: bold; color: green; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="payment-card">
+    <img src="https://www.logo.wine/a/logo/BKash/BKash-bKash-Logo.wine.svg" alt="bKash" class="bkash-logo">
+    <p class="instruction">নিচের নাম্বারে <b>Send Money</b> করে Transaction ID প্রদান করুন।</p>
+    
+    <div class="number-box">
+        <span id="pNum">01624849138</span> <button class="copy-btn" onclick="copyNumber()">Copy</button>
+    </div>
+
+    <input type="text" id="trxId" placeholder="Enter Transaction ID" required>
+    <button class="pay-btn" onclick="verifyPay()">Confirm Payment</button>
+    
+    <p id="msg">আপনার পেমেন্ট রিকোয়েস্টটি গ্রহণ করা হয়েছে।</p>
+</div>
+
+<script>
+    function copyNumber() {
+        var num = document.getElementById("pNum").innerText;
+        navigator.clipboard.writeText(num);
+        alert("নাম্বারটি কপি হয়েছে!");
+    }
+
+    function verifyPay() {
+        var trx = document.getElementById("trxId").value;
+        if(trx.length < 8) {
+            alert("অনুগ্রহ করে সঠিক Transaction ID দিন।");
+        } else {
+            document.getElementById("msg").style.display = "block";
+            document.getElementById("trxId").value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
+  
